@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+
+  <title>GV MechPrints — Engineering-Focused FDM 3D Printing</title>
+  <meta name="description" content="GV MechPrints (Cyprus) provides engineering-focused FDM 3D printing for prototypes and functional parts. Clear quotes, consistent quality, fast turnaround." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GV MechPrints — Engineering-Focused FDM 3D Printing" />
+  <meta property="og:description" content="Engineering-focused FDM printing for prototypes, fixtures, brackets, enclosures, and custom mechanical parts in Cyprus." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (replace with your own) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2300d4ff' d='M32 6l22 12v28L32 58 10 46V18z'/%3E%3Cpath fill='%230b1020' d='M32 14l14 8v20l-14 8-14-8V22z'/%3E%3C/svg%3E" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "GV MechPrints",
+    "url": "https://gvmechprints.com",
+    "telephone": "+357-000-00000",
+    "description": "Engineering-focused FDM 3D printing for prototypes and functional parts in Cyprus.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cyprus",
+      "addressCountry": "CY"
+    },
+    "openingHours": "Mo-Fr 09:00-18:00",
+    "sameAs": [
+      "https://www.instagram.com/gv_mechprints/?hl=en"
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#101a33;
+      --muted:#a6b0cf;
+      --text:#e7ecff;
+      --brand:#00d4ff;
+      --brand2:#7c5cff;
+      --ok:#36d399;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --ring: 0 0 0 3px rgba(0,212,255,.25);
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 10% 10%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 30%, rgba(0,212,255,.16), transparent 55%),
+        linear-gradient(180deg, #070a14 0%, var(--bg) 45%, #070a14 100%);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,16,32,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; min-width: 200px;}
+    .brand h1{font-size:14px; margin:0; letter-spacing:.2px}
+    .brand p{margin:0; color:var(--muted); font-size:12px}
+
+    nav ul{display:flex; gap:14px; list-style:none; padding:0; margin:0; align-items:center}
+    nav a{color:var(--muted); font-size:14px; padding:8px 10px; border-radius:12px}
+    nav a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+
+    .nav-actions{display:flex; align-items:center; gap:10px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor:pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18)}
+    .btn:active{transform: translateY(0px)}
+    .btn.primary{
+      border-color: rgba(0,212,255,.35);
+      background: linear-gradient(135deg, rgba(0,212,255,.18), rgba(124,92,255,.18));
+    }
+    .btn.primary:hover{border-color: rgba(0,212,255,.55)}
+    .btn.small{padding:8px 12px; font-size:13px}
+
+    .hamburger{display:none}
+    .hamburger .bar{width:18px; height:2px; background: var(--text); border-radius:2px; margin:4px 0; opacity:.9}
+
+    /* Hero */
+    .hero{padding:64px 0 34px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:24px;
+      align-items: start;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 13px;
+      width: fit-content;
+    }
+    .dot{width:8px; height:8px; border-radius:99px; background: var(--ok); box-shadow: 0 0 0 3px rgba(54,211,153,.18)}
+
+    .hero h2{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing: -0.8px;
+    }
+    .hero p{color: var(--muted); font-size: 16px; margin:0 0 18px; max-width: 56ch}
+
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .stats{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .stat{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      min-width: 160px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color: var(--muted); font-size: 13px}
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 220px at 20% 0%, rgba(0,212,255,.25), transparent 60%),
+                  radial-gradient(500px 220px at 80% 40%, rgba(124,92,255,.22), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .hero-card > *{position:relative}
+    .hero-card h3{margin:0 0 10px; font-size: 16px}
+
+    /* Quote form */
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    label{display:flex; flex-direction:column; gap:6px; font-size:13px; color: var(--muted)}
+    input, select, textarea{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(11,16,32,.55);
+      color: var(--text);
+      padding: 10px 12px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    input:focus, select:focus, textarea:focus{box-shadow: var(--ring); border-color: rgba(0,212,255,.45)}
+    textarea{min-height: 92px; resize: vertical; grid-column: 1 / -1}
+    .full{grid-column: 1 / -1}
+    .file{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px dashed rgba(255,255,255,.20);
+      background: rgba(11,16,32,.35);
+      cursor:pointer;
+    }
+    .file small{color: var(--muted)}
+    .actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .hint{color: var(--muted); font-size: 12px; margin: 0}
+    .toast{display:none; margin-top:10px; padding:10px 12px; border-radius:14px; background: rgba(54,211,153,.12); border:1px solid rgba(54,211,153,.25); color: #d8fff0; font-size: 13px}
+    .toast.show{display:block}
+
+    /* Sections */
+    section{padding: 56px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px}
+    .section-title h3{margin:0; font-size: 22px}
+    .section-title p{margin:0; color: var(--muted); max-width: 62ch}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .card{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.20);
+    }
+    .card h4{margin:0 0 8px; font-size: 16px}
+    .card p{margin:0; color: var(--muted); font-size: 14px}
+
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      margin-bottom:10px;
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .shot{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      position:relative;
+      min-height: 180px;
+    }
+    .shot .ph{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(500px 250px at 20% 20%, rgba(0,212,255,.25), transparent 60%),
+        radial-gradient(500px 250px at 80% 50%, rgba(124,92,255,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.12));
+    }
+    .shot .cap{
+      position:absolute; left:12px; right:12px; bottom:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(11,16,32,.55);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+    }
+    .shot b{font-size:13px}
+    .shot span{color: var(--muted); font-size:12px}
+
+    .span-7{grid-column: span 7}
+    .span-5{grid-column: span 5}
+    .span-4{grid-column: span 4}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .price{
+      padding: 18px;
+      border-radius: calc(var(--radius) + 4px);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .price.featured{
+      border-color: rgba(0,212,255,.35);
+      background: linear-gradient(135deg, rgba(0,212,255,.14), rgba(124,92,255,.14));
+    }
+    .price h4{margin:0 0 6px}
+    .money{font-size: 32px; letter-spacing:-.5px; margin: 8px 0}
+    .money small{font-size: 13px; color: var(--muted)}
+    .list{margin: 12px 0 0; padding: 0; list-style:none; display:grid; gap:8px; color: var(--muted); font-size: 14px}
+    .list li{display:flex; gap:10px}
+    .tick{width:18px; height:18px; border-radius:6px; background: rgba(54,211,153,.16); border:1px solid rgba(54,211,153,.25); display:inline-flex; align-items:center; justify-content:center; color:#caffe8; font-weight:900; font-size:12px; flex:none}
+
+    /* FAQ */
+    details{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+    details p{margin:10px 0 0; color: var(--muted)}
+
+    /* Footer */
+    footer{padding: 44px 0 60px; border-top:1px solid rgba(255,255,255,.08)}
+    .footer-grid{display:grid; grid-template-columns: 1.2fr .8fr .8fr; gap:14px}
+    .footer-grid p{color: var(--muted); margin:10px 0 0}
+    .links{display:grid; gap:10px}
+    .links a{color: var(--muted)}
+    .links a:hover{color: var(--text)}
+
+    /* Small screens */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr;}
+      .grid-3{grid-template-columns: 1fr;}
+      .pricing{grid-template-columns: 1fr;}
+      .footer-grid{grid-template-columns: 1fr;}
+      nav ul{display:none}
+      .hamburger{display:inline-flex; flex-direction:column; border-radius:999px; padding:8px 10px}
+      .mobile{
+        display:none;
+        padding: 10px 0 14px;
+      }
+      .mobile.show{display:block}
+      .mobile a{display:block; padding:10px 10px; border-radius:12px; color: var(--muted)}
+      .mobile a:hover{background: rgba(255,255,255,.06); color: var(--text)}
+      form{grid-template-columns: 1fr}
+      .gallery{grid-template-columns: repeat(6, 1fr)}
+      .span-7{grid-column: span 6}
+      .span-5{grid-column: span 6}
+      .span-4{grid-column: span 6}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important; transition:none !important; animation:none !important}
+    }
+
+    /* Subtle reveal */
+    .reveal{opacity:0; transform: translateY(10px); transition: opacity .55s ease, transform .55s ease}
+    .reveal.in{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Home">
+          <!-- Put your logo file in the same folder as index.html and name it: logo.png -->
+          <img src="logo.png" alt="GV MechPrints logo" style="width:34px;height:34px;border-radius:8px;object-fit:contain;background:white;padding:2px;" />
+          <div>
+            <h1>GV MechPrints</h1>
+            <p>Design. Print. Deliver.</p>
+          </div>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#equipment">Equipment</a></li>
+            <li><a href="#materials">Materials</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn small hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          </button>
+          <a class="btn" href="https://www.instagram.com/gv_mechprints/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
+          <a class="btn" href="#contact">Contact</a>
+          <a class="btn primary" href="#quote">Get a quote</a>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobileNav" aria-label="Mobile">
+        <a href="#services">Services</a>
+        <a href="#equipment">Equipment</a>
+        <a href="#materials">Materials</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/gv_mechprints/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Precision FDM • Engineering-grade workflows • Clear communication</span>
+          </div>
+
+          <h2 class="reveal">Engineering-focused FDM printing for prototypes and functional parts.</h2>
+          <p class="reveal">Based in Cyprus, GV MechPrints produces reliable filament parts for fixtures, brackets, enclosures, RC components, and custom mechanical designs. Send your file and requirements—get a clear, fast quote.</p>
+
+          <div class="hero-cta reveal">
+            <a class="btn primary" href="#quote">Request a quote</a>
+            <a class="btn" href="#work">See recent work</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat reveal">
+              <b>24–72h</b>
+              <span>Typical turnaround</span>
+            </div>
+            <div class="stat reveal">
+              <b>±0.2 mm</b>
+              <span>Typical FDM tolerance*</span>
+            </div>
+            <div class="stat reveal">
+              <b>3 printers</b>
+              <span>Bambu Lab fleet</span>
+            </div>
+          </div>
+          <p class="hint reveal" style="margin-top:10px">*Varies by geometry & material. Critical dimensions are reviewed with you before printing.</p>
+        </div>
+
+        <!-- Quote card -->
+        <aside class="hero-card" id="quote">
+          <h3>Request a quote</h3>
+          <p class="hint" style="margin-top:-6px">This form opens your email with details pre-filled (no server needed).</p>
+
+          <form id="quoteForm" class="reveal" autocomplete="on">
+            <label>
+              Name
+              <input name="name" required placeholder="Your name" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required placeholder="you@company.com" />
+            </label>
+
+            <label>
+              Process
+              <select name="process">
+                <option>FDM (Filament)</option>
+              </select>
+            </label>
+            <label>
+              Material
+              <select name="material">
+                <option>PLA / PLA+</option>
+                <option>PETG</option>
+                <option>ABS</option>
+                <option>ASA</option>
+                <option>TPU (Flexible)</option>
+                <option>Not sure — recommend</option>
+              </select>
+            </label>
+
+            <label>
+              Quantity
+              <input name="qty" type="number" min="1" value="1" />
+            </label>
+            <label>
+              Needed by
+              <input name="needby" type="date" />
+            </label>
+
+            <label class="full" for="fileInput">
+              3D File (STL/STEP/OBJ)
+              <div class="file" id="filePick">
+                <span id="fileName">Choose a file (optional)</span>
+                <small>Max depends on email</small>
+              </div>
+              <input id="fileInput" name="file" type="file" accept=".stl,.step,.stp,.obj,.3mf,.zip" style="display:none" />
+            </label>
+
+            <label class="full">
+              Notes (size, finish, color, tolerance)
+              <textarea name="notes" placeholder="Example: 120mm tall, matte black, 0.2mm layer height, heat-resistant"></textarea>
+            </label>
+
+            <div class="actions full">
+              <button class="btn primary" type="submit">Create quote email</button>
+              <button class="btn" type="button" id="copyDetails">Copy details</button>
+            </div>
+          </form>
+
+          <div class="toast" id="toast" role="status" aria-live="polite">Copied! Paste into your email.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <!-- Engineering-focused capabilities strip -->
+      <div class="container" style="padding-bottom:18px">
+        <div class="grid-3" style="margin-top:-8px">
+          <div class="card reveal">
+            <div class="badge">📐 DFM support</div>
+            <h4>Print-ready review</h4>
+            <p>Wall thickness checks, orientation strategy, support planning, and tolerance guidance before we run the job.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">🧩 Assembly features</div>
+            <h4>Functional details</h4>
+            <p>Heat-set inserts, captive nuts, press fits, and part splitting for stronger, serviceable assemblies.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">📦 Repeat jobs</div>
+            <h4>Consistency</h4>
+            <p>Documented settings and material tracking to keep repeat orders consistent and predictable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Services</h3>
+            <p class="reveal">Engineering-focused FDM printing for parts that need to fit, function, and last.</p>
+          </div>
+          <a class="btn" href="#contact">Ask for guidance</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="badge">⚙️ Engineering prototypes</div>
+            <h4>FDM Printing</h4>
+            <p>Reliable filament printing for functional prototypes, jigs, fixtures, brackets, enclosures, and end-use components.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">📏 Fit & tolerance</div>
+            <h4>Dimensional control</h4>
+            <p>We tune orientation, perimeters, and infill for strength and fit. Critical dimensions are reviewed with you.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">🧪 Material selection</div>
+            <h4>Functional materials</h4>
+            <p>PLA/PETG for most needs, ASA/ABS for heat/UV, TPU for flexible parts. We’ll recommend based on load and environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT -->
+    <section id="equipment">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Equipment</h3>
+            <p class="reveal">A Bambu Lab lineup for consistent, repeatable FDM output—ideal for prototypes and functional parts.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="badge">Multi-color capable</div>
+            <h4>Bambu Lab A1 Combo</h4>
+            <p>Reliable printing with automatic material changes for color accents and multi-material workflows where needed.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">Enclosed • consistent</div>
+            <h4>Bambu Lab P1S Combo</h4>
+            <p>Stable printing for tougher filaments and cleaner results—great for functional parts and enclosures.</p>
+          </div>
+          <div class="card reveal">
+            <div class="badge">AMS HT setup</div>
+            <h4>H2D AMS HT Combo</h4>
+            <p>High-throughput setup for batch work and repeat jobs (small production runs).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section id="materials">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Materials & finishing</h3>
+            <p class="reveal">We choose materials based on load, temperature, UV exposure, flexibility, and surface requirements.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <h4>Everyday</h4>
+            <p>PLA/PLA+, PETG for clean prints, strong parts, and excellent value.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Outdoor & heat</h4>
+            <p>ASA/ABS for higher temperatures and UV resistance (application-dependent).</p>
+          </div>
+          <div class="card reveal">
+            <h4>Flexible</h4>
+            <p>TPU for grips, gaskets, bumpers, and flexible mechanical components.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Finishing</h4>
+            <p>Sanding, light cleanup, insert installation (heat-set), and basic assembly support.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Design help</h4>
+            <p>DFM feedback, fit checks, part splitting, and print-oriented design guidance.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Quality approach</h4>
+            <p>Clear specs upfront: tolerance targets, orientation notes, and critical surfaces identified before printing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / GALLERY -->
+    <section id="work">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Recent work</h3>
+            <p class="reveal">Replace these placeholders with real photos from your projects (brackets, mounts, enclosures, RC parts, etc.).</p>
+          </div>
+          <a class="btn" href="#pricing">See pricing</a>
+        </div>
+
+        <div class="gallery">
+          <div class="shot span-7 reveal" aria-label="Project 1">
+            <div class="ph" aria-hidden="true"></div>
+            <div class="cap"><div><b>Functional enclosure</b><br><span>ASA • heat/UV resistant</span></div><span class="badge" style="margin:0">48h</span></div>
+          </div>
+          <div class="shot span-5 reveal" aria-label="Project 2">
+            <div class="ph" aria-hidden="true"></div>
+            <div class="cap"><div><b>Bracket / mount</b><br><span>PETG • functional fit</span></div><span class="badge" style="margin:0">FDM</span></div>
+          </div>
+          <div class="shot span-4 reveal" aria-label="Project 3">
+            <div class="ph" aria-hidden="true"></div>
+            <div class="cap"><div><b>Jig & fixture</b><br><span>PETG • workshop use</span></div><span class="badge" style="margin:0">Fit</span></div>
+          </div>
+          <div class="shot span-4 reveal" aria-label="Project 4">
+            <div class="ph" aria-hidden="true"></div>
+            <div class="cap"><div><b>RC component</b><br><span>ABS/ASA • durable</span></div><span class="badge" style="margin:0">Tough</span></div>
+          </div>
+          <div class="shot span-4 reveal" aria-label="Project 5">
+            <div class="ph" aria-hidden="true"></div>
+            <div class="cap"><div><b>Insert-ready part</b><br><span>PLA/PETG • heat-set inserts</span></div><span class="badge" style="margin:0">Assembly</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Pricing</h3>
+            <p class="reveal">Simple starting points. Final quotes depend on material, volume, supports, finish, and urgency.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="price reveal">
+            <h4>Prototype</h4>
+            <p class="hint">Best for quick iteration</p>
+            <div class="money">€19 <small>/ part+</small></div>
+            <ul class="list">
+              <li><span class="tick">✓</span>PLA/PETG, standard finish</li>
+              <li><span class="tick">✓</span>1–3 day turnaround</li>
+              <li><span class="tick">✓</span>Basic DFM feedback</li>
+            </ul>
+            <div style="margin-top:14px"><a class="btn" href="#quote">Request quote</a></div>
+          </div>
+
+          <div class="price featured reveal">
+            <h4>Functional</h4>
+            <p class="hint">Tougher parts, better materials</p>
+            <div class="money">€39 <small>/ part+</small></div>
+            <ul class="list">
+              <li><span class="tick">✓</span>ASA/ABS/TPU options</li>
+              <li><span class="tick">✓</span>Orientation & strength optimized</li>
+              <li><span class="tick">✓</span>Heat-set inserts available</li>
+            </ul>
+            <div style="margin-top:14px"><a class="btn primary" href="#quote">Get a quote</a></div>
+          </div>
+
+          <div class="price reveal">
+            <h4>Small batch</h4>
+            <p class="hint">Repeatable output for multiple parts</p>
+            <div class="money">Custom <small>/ batch</small></div>
+            <ul class="list">
+              <li><span class="tick">✓</span>Batch consistency checks</li>
+              <li><span class="tick">✓</span>Documented settings</li>
+              <li><span class="tick">✓</span>Packaging / kitting (optional)</li>
+            </ul>
+            <div style="margin-top:14px"><a class="btn" href="#contact">Talk pricing</a></div>
+          </div>
+        </div>
+
+        <p class="hint reveal" style="margin-top:12px">Update prices to match your shop rates and materials.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">FAQ</h3>
+            <p class="reveal">Common questions about files, tolerances, and turnaround.</p>
+          </div>
+        </div>
+
+        <details class="reveal">
+          <summary>What file types do you accept?</summary>
+          <p>STL, STEP/STP, OBJ, and 3MF. If your design is in another format, send it—we’ll usually convert it.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can you help with design or fixing a model?</summary>
+          <p>Yes. We can repair meshes, adjust tolerances, split parts, add insert pockets, and provide DFM feedback.</p>
+        </details>
+        <details class="reveal">
+          <summary>How accurate are your prints?</summary>
+          <p>Accuracy depends on geometry and material. Typical FDM is around ±0.2 mm. If you have critical dimensions, tell us—we’ll review and plan accordingly.</p>
+        </details>
+        <details class="reveal">
+          <summary>Where do you ship?</summary>
+          <p>For now, we ship within Cyprus. Local pickup can be arranged depending on the job.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3 class="reveal">Contact</h3>
+            <p class="reveal">Tell us what you’re making. For fastest response, use the quote form at the top with your file and requirements.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <h4>Email</h4>
+            <p><a href="mailto:gv.mech.prints9@gmail.com">gv.mech.prints9@gmail.com</a></p>
+            <p class="hint">Quotes and questions.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Instagram</h4>
+            <p><a href="https://www.instagram.com/gv_mechprints/?hl=en" target="_blank" rel="noreferrer">@gv_mechprints</a></p>
+            <p class="hint">DMs welcome (send photos/files).</p>
+          </div>
+          <div class="card reveal">
+            <h4>Location</h4>
+            <p>Cyprus • Shipping within Cyprus</p>
+            <p class="hint">Add a Google Maps link if you want.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="min-width:auto">
+          <img src="logo.png" alt="GV MechPrints logo" style="width:34px;height:34px;border-radius:8px;object-fit:contain;background:white;padding:2px;" />
+          <div>
+            <h1>GV MechPrints</h1>
+            <p>Design. Print. Deliver.</p>
+          </div>
+        </div>
+        <p>© <span id="year"></span> GV MechPrints. All rights reserved.</p>
+      </div>
+
+      <div class="links">
+        <b>Company</b>
+        <a href="#services">Services</a>
+        <a href="#equipment">Equipment</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div class="links">
+        <b>Get in touch</b>
+        <a href="mailto:gv.mech.prints9@gmail.com">gv.mech.prints9@gmail.com</a>
+        <a href="https://www.instagram.com/gv_mechprints/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="#quote">Request a quote</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ----- Mobile nav -----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger?.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('show');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav?.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      mobileNav.classList.remove('show');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+
+    // ----- Smooth scroll (respect reduced motion) -----
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      document.documentElement.style.scrollBehavior = 'smooth';
+    }
+
+    // ----- Reveal on scroll -----
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.classList.add('in');
+      }
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // ----- Quote form (mailto builder) -----
+    const QUOTE_TO = 'gv.mech.prints9@gmail.com'; // change this if needed
+
+    const filePick = document.getElementById('filePick');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const toast = document.getElementById('toast');
+
+    filePick?.addEventListener('click', () => fileInput?.click());
+    fileInput?.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      fileName.textContent = f ? `${f.name} (${Math.round(f.size/1024)} KB)` : 'Choose a file (optional)';
+    });
+
+    function buildQuoteText(fd){
+      const lines = [
+        `Name: ${fd.get('name') || ''}`,
+        `Email: ${fd.get('email') || ''}`,
+        `Process: ${fd.get('process') || ''}`,
+        `Material: ${fd.get('material') || ''}`,
+        `Quantity: ${fd.get('qty') || ''}`,
+        `Needed by: ${fd.get('needby') || ''}`,
+        `File: ${fileInput?.files?.[0]?.name || 'Not attached (please reply with file or link)'}`,
+        '',
+        'Notes:',
+        `${fd.get('notes') || ''}`,
+        '',
+        'If you have requirements, please include:',
+        '- Part dimensions (or bounding box)',
+        '- Strength/temperature needs',
+        '- Surface finish expectations',
+        '- Any critical tolerances',
+        '- Delivery area (within Cyprus) and city'
+      ];
+      return lines.join('\n');
+    }
+
+    const quoteForm = document.getElementById('quoteForm');
+    quoteForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(quoteForm);
+      const subject = encodeURIComponent(`3D Print Quote Request — ${fd.get('name') || ''}`.trim());
+      const body = encodeURIComponent(buildQuoteText(fd));
+      window.location.href = `mailto:${encodeURIComponent(QUOTE_TO)}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('copyDetails')?.addEventListener('click', async () => {
+      const fd = new FormData(quoteForm);
+      const text = buildQuoteText(fd);
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      } catch (err) {
+        alert('Copy failed. Please select and copy manually.');
+      }
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
